@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>選択してください。左が本番です。</title>
+  <style>
+    :root { --gap: 24px; --font: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "YuGothic", "Meiryo", sans-serif; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: var(--font); line-height: 1.6; color: #222; }
+    header { text-align: center; padding: 28px 16px 8px; }
+    h1 { margin: 0; font-size: clamp(20px, 3.5vw, 28px); }
+    p.lead { margin: 8px 0 0; color: #555; font-size: clamp(14px, 2.5vw, 16px); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 56px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); background: #fff; }
+    .qr { display: grid; place-items: center; min-height: 240px; }
+    .qr img { max-width: 100%; height: auto; }
+    .label { text-align: center; margin-top: 12px; font-weight: 600; }
+    footer { text-align: center; color: #888; font-size: 12px; padding: 16px; }
+
+    @media print {
+      header, footer { display: none; }
+      body { margin: 0; }
+      .container { padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .qr { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>QR & テキスト（シンプル）</h1>
+    <p class="lead">2つのQRコードと説明文だけの最小ページ。印刷にも対応。</p>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- 左：本番 -->
+      <section class="card">
+        <div class="qr"><img src="./left.png" alt="本番QR"></div>
+        <div class="label">本番</div>
+      </section>
+
+      <!-- 右：チキン野郎 -->
+      <section class="card">
+        <div class="qr"><img src="./right.png" alt="チキン野郎QR"></div>
+        <div class="label">チキン野郎</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>© 2025 Simple QR Page</footer>
+</body>
+</html>
